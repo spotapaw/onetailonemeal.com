@@ -9,11 +9,14 @@
     var pct = Math.min(100, Math.round(raised / GOAL * 100));
     var amt = "A$" + raised.toLocaleString("en-AU");
     blocks.forEach(function (b) {
-      b.querySelector("[data-raised]").textContent = ar
-        ? "تم جمع " + amt + " من " + n + " داعمين حتى الآن (" + pct + "%)"
-        : amt + " raised so far from " + n + " supporters (" + pct + "%)";
+      var short = b.getAttribute("data-fund-progress") === "short";
+      b.querySelector("[data-raised]").textContent = short
+        ? (ar ? "تم جمع " + amt + " (" + pct + "%)" : amt + " raised (" + pct + "%)")
+        : (ar ? "تم جمع " + amt + " من " + n + " داعمين حتى الآن (" + pct + "%)"
+              : amt + " raised so far from " + n + " supporters (" + pct + "%)");
       b.querySelector("i").style.width = Math.max(pct, 2) + "%";
       b.hidden = false;
+      if (short) b.style.display = "inline-flex";
     });
   }).catch(function () {});
 })();
