@@ -70,16 +70,17 @@
     </div>
 
     <div class="goal">
-      <div class="amount"><img class="flag" src="../assets/img/au.svg" alt="Australian flag" width="30" height="15"><span id="raised">A$400</span><small>raised so far of our A$11,000 initial target</small></div>
-      <div class="fund-bar" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="11000" aria-valuenow="400"><i id="bar"></i></div>
+      <div class="amount"><img class="flag" src="../assets/img/au.svg" alt="Australian flag" width="30" height="15"><span id="raised">A$400</span><small>raised so far of our A$33,333 launch goal (<a href="../costings.html" style="color:inherit">every cost, line by line</a>)</small></div>
+      <div class="fund-bar" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="33333" aria-valuenow="400"><i id="bar"></i></div>
       <div class="fund-nums"><span id="pct">4%</span><small id="supporters">3 supporters</small></div>
       <ul class="ilist">
-        <li><span>Truck: a 2013&ndash;2016 small pickup</span><b>$7,000</b></li>
-        <li><span>Kitchen fit-out on the back</span><b>$900</b></li>
-        <li><span>Permits, registration, insurance</span><b>$500</b></li>
-        <li><span>Food and fuel, three months</span><b>$1,200</b></li>
-        <li><span>Driver, three months</span><b>$1,100</b></li>
-        <li><span>Trays, plates, cleaning kit</span><b>$300</b></li>
+        <li><span>Truck: Suzuki Carry pickup, all in</span><b>$14,328</b></li>
+        <li><span>Cooking drum kitchen</span><b>$1,680</b></li>
+        <li><span>Edible plates: shop + 3 months</span><b>$4,942</b></li>
+        <li><span>Food, 3 months</span><b>$4,629</b></li>
+        <li><span>Team, 3 months</span><b>$3,715</b></li>
+        <li><span>Permits and licences</span><b>$1,330</b></li>
+        <li><span>Buffer for price rises (8.8%)</span><b>$2,709</b></li>
       </ul>
       <a class="goal-progress" href="../costings.html">How we worked out each cost &rarr;</a>
     </div>
@@ -91,7 +92,7 @@
     <div class="fund-facts">
       <div><h3>Who you're paying</h3><p>One Tail One Meal is an initiative of THE PET WELLBEING COMPANY PTY LTD (ABN 13 673 319 652). Your card statement and receipt show the company name.</p></div>
       <div><h3>Not tax deductible</h3><p>Payments to One Tail One Meal are not tax deductible.</p></div>
-      <div><h3>Where it goes</h3><p>Into the truck fund only. We post progress here, and the target may change as supplier quotes, testing and local requirements come in.</p></div>
+      <div><h3>Where it goes</h3><p>Into the truck fund only: the truck, the cooking drum, the edible plates, food, the Cairo team, and permits and licences, for 150 meals a day. The goal is A$33,333, including an 8.8% buffer shown as its own line; <a href="../costings.html">see every cost</a>. We post progress here, and the goal may change as supplier quotes, testing and local requirements come in.</p></div>
     </div>
   </div>
 </section>
@@ -112,7 +113,7 @@ var LINKS = {
   a250: "https://buy.stripe.com/cNicMYe179p392H2Ws5AQ03",
   custom: "https://buy.stripe.com/aFa00cg9f30F5QvfJe5AQ04"
 };
-var GOAL = 11000;
+var GOAL = 33333;
 function show(p) {
   var raised = Number(p.raised_aud) || 0, pct = Math.min(100, Math.round(raised / GOAL * 100));
   document.getElementById("raised").textContent = "A$" + raised.toLocaleString("en-AU");
