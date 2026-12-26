@@ -3,7 +3,7 @@
 (function () {
   var blocks = document.querySelectorAll("[data-fund-progress]");
   if (!blocks.length) return;
-  var GOAL = 11000, ar = document.documentElement.lang === "ar";
+  var GOAL = 33333, ar = document.documentElement.lang === "ar";
   fetch("/fund/progress.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) {
     var raised = Number(p.raised_aud) || 0, n = Number(p.supporters) || 0;
     var pct = Math.min(100, Math.round(raised / GOAL * 100));
