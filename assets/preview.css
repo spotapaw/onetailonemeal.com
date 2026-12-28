@@ -693,3 +693,9 @@ h2.h-spot .accent.hs-o{color:var(--orange)}
 .app-hero-try:hover{color:var(--orange,#FF7900)}
 .app-hero-pad{visibility:hidden}
 @media (max-width:700px){.app-heroes{grid-template-columns:1fr}.app-hero-pad{display:none}}
+
+/* Adopt + Please help in the top menu (Dec 2026): seven links + Donate must stay on one line */
+.nav-links a{white-space:nowrap}
+@media (max-width:1240px) and (min-width:861px){.nav-links{gap:1.05rem}.nav-links a:not(.btn){font-size:.94rem}}
+@media (max-width:1180px) and (min-width:861px){.nav .brand span{display:none}}
+@media (max-width:980px) and (min-width:861px){.nav-links{gap:.7rem}.nav-links a:not(.btn){font-size:.86rem}.nav-links .btn-sm{padding-inline:.8rem}.lang-switch{transform:scale(.9)}}
