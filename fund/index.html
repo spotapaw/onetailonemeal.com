@@ -70,9 +70,9 @@
     </div>
 
     <div class="goal">
-      <div class="amount"><img class="flag" src="../assets/img/au.svg" alt="Australian flag" width="30" height="15"><span id="raised">A$400</span><small>raised so far of our A$33,333 launch goal (<a href="../costings.html" style="color:inherit">every cost, line by line</a>)</small></div>
-      <div class="fund-bar" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="33333" aria-valuenow="400"><i id="bar"></i></div>
-      <div class="fund-nums"><span id="pct">4%</span><small id="supporters">3 supporters</small></div>
+      <div class="amount"><img class="flag" src="../assets/img/au.svg" alt="Australian flag" width="30" height="15"><span id="raised">A$590</span><small>raised so far of our A$33,333 launch goal (<a href="../costings.html" style="color:inherit">every cost, line by line</a>)</small></div>
+      <div class="fund-bar" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="33333" aria-valuenow="590"><i id="bar"></i></div>
+      <div class="fund-nums"><span id="pct">2%</span><small id="supporters">9 supporters</small></div>
       <ul class="ilist">
         <li><span>Truck: Suzuki Carry pickup, all in</span><b>$14,171</b></li>
         <li><span>Cooking drum kitchen</span><b>$1,670</b></li>
@@ -123,7 +123,7 @@ function show(p) {
   setTimeout(function () { document.getElementById("bar").style.width = Math.max(pct, 2) + "%"; }, 150);
 }
 fetch("progress.json", { cache: "no-store" }).then(function (r) { return r.json(); })
-  .then(show).catch(function () { show({ raised_aud: 400, supporters: 3 }); });
+  .then(show).catch(function () { show({ raised_aud: 590, supporters: 9 }); });
 var live = false;
 document.querySelectorAll("#amounts [data-link]").forEach(function (a) {
   var url = LINKS[a.getAttribute("data-link")];
