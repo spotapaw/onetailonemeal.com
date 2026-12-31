@@ -56,7 +56,7 @@
     <div>
       <span class="eyebrow">Help build truck one</span>
       <h1>Fund the first<br><span class="accent">feeding truck</span></h1>
-      <p class="lead">Every dollar goes to building and running our first truck for the street animals of Cairo: the truck, its kitchen, permits, three months of food, fuel and a driver.</p>
+      <p class="lead">Every dollar goes to building and running our first truck for the street animals of Cairo: the truck, its kitchen, permits, two months of food, fuel and a driver.</p>
 
       <div class="amounts" id="amounts">
         <a class="btn btn-orange" data-link="a25" href="#">A$25</a>
@@ -70,17 +70,17 @@
     </div>
 
     <div class="goal">
-      <div class="amount"><img class="flag" src="../assets/img/au.svg" alt="Australian flag" width="30" height="15"><span id="raised">A$400</span><small>raised so far of our A$33,333 launch goal (<a href="../costings.html" style="color:inherit">every cost, line by line</a>)</small></div>
-      <div class="fund-bar" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="33333" aria-valuenow="400"><i id="bar"></i></div>
-      <div class="fund-nums"><span id="pct">4%</span><small id="supporters">3 supporters</small></div>
+      <div class="amount"><img class="flag" src="../assets/img/au.svg" alt="Australian flag" width="30" height="15"><span id="raised">A$590</span><small>raised so far of our A$33,333 launch goal (<a href="../costings.html" style="color:inherit">every cost, line by line</a>)</small></div>
+      <div class="fund-bar" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="33333" aria-valuenow="590"><i id="bar"></i></div>
+      <div class="fund-nums"><span id="pct">2%</span><small id="supporters">9 supporters</small></div>
       <ul class="ilist">
-        <li><span>Truck: Suzuki Carry pickup, all in</span><b>$14,328</b></li>
-        <li><span>Cooking drum kitchen</span><b>$1,680</b></li>
-        <li><span>Edible plates: shop + 3 months</span><b>$4,942</b></li>
-        <li><span>Food, 3 months</span><b>$4,629</b></li>
-        <li><span>Team, 3 months</span><b>$3,715</b></li>
-        <li><span>Permits and licences</span><b>$1,330</b></li>
-        <li><span>Buffer for price rises (8.8%)</span><b>$2,709</b></li>
+        <li><span>Truck: Suzuki Carry pickup, all in</span><b>$14,171</b></li>
+        <li><span>Cooking drum kitchen</span><b>$1,670</b></li>
+        <li><span>Edible plates: shop + 2 months</span><b>$4,511</b></li>
+        <li><span>Food, 2 months</span><b>$6,172</b></li>
+        <li><span>Team, 2 months</span><b>$2,694</b></li>
+        <li><span>Permits and licences</span><b>$1,311</b></li>
+        <li><span>Buffer for price rises (9.2%)</span><b>$2,804</b></li>
       </ul>
       <a class="goal-progress" href="../costings.html">How we worked out each cost &rarr;</a>
     </div>
@@ -92,7 +92,7 @@
     <div class="fund-facts">
       <div><h3>Who you're paying</h3><p>One Tail One Meal is an initiative of THE PET WELLBEING COMPANY PTY LTD (ABN 13 673 319 652). Your card statement and receipt show the company name.</p></div>
       <div><h3>Not tax deductible</h3><p>Payments to One Tail One Meal are not tax deductible.</p></div>
-      <div><h3>Where it goes</h3><p>Into the truck fund only: the truck, the cooking drum, the edible plates, food, the Cairo team, and permits and licences, for 150 meals a day. The goal is A$33,333, including an 8.8% buffer shown as its own line; <a href="../costings.html">see every cost</a>. We post progress here, and the goal may change as supplier quotes, testing and local requirements come in.</p></div>
+      <div><h3>Where it goes</h3><p>Into the truck fund only: the truck, the cooking drum, the edible plates, food, the Cairo team, and permits and licences, for 300 meals a day. The goal is A$33,333, including a 9.2% buffer shown as its own line; <a href="../costings.html">see every cost</a>. We post progress here, and the goal may change as supplier quotes, testing and local requirements come in.</p></div>
     </div>
   </div>
 </section>
@@ -123,7 +123,7 @@ function show(p) {
   setTimeout(function () { document.getElementById("bar").style.width = Math.max(pct, 2) + "%"; }, 150);
 }
 fetch("progress.json", { cache: "no-store" }).then(function (r) { return r.json(); })
-  .then(show).catch(function () { show({ raised_aud: 400, supporters: 3 }); });
+  .then(show).catch(function () { show({ raised_aud: 590, supporters: 9 }); });
 var live = false;
 document.querySelectorAll("#amounts [data-link]").forEach(function (a) {
   var url = LINKS[a.getAttribute("data-link")];
