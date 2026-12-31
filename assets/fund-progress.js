@@ -7,6 +7,7 @@
   fetch("/fund/progress.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) {
     var raised = Number(p.raised_aud) || 0, n = Number(p.supporters) || 0;
     var pct = Math.min(100, Math.round(raised / GOAL * 100));
+    window.OTFund = { raised: raised, pct: pct };
     var amt = "A$" + raised.toLocaleString("en-AU");
     blocks.forEach(function (b) {
       var short = b.getAttribute("data-fund-progress") === "short";
