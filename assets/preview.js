@@ -17,7 +17,9 @@
   base = parent[base] || base;
   var target = ar ? base.replace(/\.html$/, '-ar.html') : base;
   document.querySelectorAll('.nav-links a:not(.btn)').forEach(function (a) {
-    if ((a.getAttribute('href') || '').split('#')[0] === target) a.classList.add('on');
+    var h = (a.getAttribute('href') || '').split('#')[0];
+    if (h === '/' || h === '') h = 'index.html';
+    if (h === target) a.classList.add('on');
   });
 
   // Hero headline: wrap each word so it can rise in.
