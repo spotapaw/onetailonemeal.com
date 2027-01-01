@@ -69,7 +69,7 @@
     setTimeout(function () {
       requestAnimationFrame(function step(t) {
         if (!t0) t0 = t;
-        var p = Math.min(1, (t - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        var p = Math.min(1, (t - t0) / 1400), e = +b.getAttribute('data-end') || end, v = Math.round(e * (1 - Math.pow(1 - p, 3)));
         b.textContent = m[1] + v.toLocaleString('en-AU') + m[3];
         if (p < 1) requestAnimationFrame(step);
       });
