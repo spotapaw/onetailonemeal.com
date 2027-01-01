@@ -15,7 +15,7 @@ h1 b{color:var(--or)}
 .stats .o strong{color:var(--or)}
 main{max-width:1240px;margin:auto;padding:8px 16px 28px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.mapbox{background:var(--nile);border-radius:18px;overflow:hidden;position:relative;align-self:start}@media(min-width:821px){.mapbox{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}}
+.mapbox{background:var(--nile);border-radius:18px;overflow:hidden;position:relative;align-self:start}@media(min-width:821px){.mapbox{position:sticky;top:12px}#map{max-height:calc(100vh - 150px)}aside .card{position:sticky;top:12px;z-index:2;margin:0 0 14px;box-shadow:0 8px 24px #0008;border:2px solid #FF7900}}
 .tabs{display:flex;gap:8px;padding:12px}
 .tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #F2EBDD55;background:transparent;color:var(--ivory);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--deep)}
@@ -31,6 +31,8 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .kc{--kc:#FF7900}.hs .kc{--kc:#F2EBDD}.ksel{display:none}.hs .ksel{display:inline-flex}
 .b.sel circle.t{stroke:#FF7900;stroke-width:4;fill:#FF7900;fill-opacity:.35}
 .pulse{pointer-events:none}
+.fb{cursor:pointer;border:2px solid #F2EBDD33;border-radius:12px;padding:8px 12px}.fb:hover{border-color:#FF790099}.fb[aria-pressed=true]{border-color:#FF7900;background:#FF79001f}.fb em{display:block;font-style:normal;font-size:11px;opacity:.6;margin-top:2px}.fb[aria-pressed=true] em{opacity:1;color:#FF7900}
+#list li.off{display:none}
 .sum{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px;align-items:baseline;font-size:15px}
 .sum b{text-align:right;font:800 20px/1.1 'Bricolage Grotesque',sans-serif;color:#FF7900;font-variant-numeric:tabular-nums}
 .sum .rule{grid-column:1;border-top:2px solid #F2EBDD;margin:4px 0 2px;min-width:56px}
@@ -56,8 +58,8 @@ li small{grid-column:1/-1;opacity:.75;font-size:13px}
 </style></head><body>
 <header>
 <h1><b><span id="st">112</span> people</b> across Egypt want to help street dogs and cats</h1>
-<p class="sub">Our volunteer list, area by area. Tap a circle or a row to see the numbers. Counts only, no names.</p>
-<div class="stats"><div class="o"><strong id="sv">13</strong>volunteers ready to go</div><div><strong id="sw">94</strong>want to help, we're talking</div><div><strong id="sa">23</strong>areas so far</div></div>
+<p class="sub" style="max-width:none;white-space:nowrap;font-size:clamp(12px,3.2vw,16px)">Tap an area to see its numbers · counts only, no names.</p>
+<div class="stats"><div class="o fb" id="fv" role="button" tabindex="0" aria-pressed="false"><strong id="sv">13</strong>volunteers ready to go <em>tap to show on map</em></div><div class="fb" id="fw" role="button" tabindex="0" aria-pressed="false"><strong id="sw">94</strong>want to help, we're talking <em>tap to show on map</em></div><div><strong id="sa">23</strong>areas so far</div></div>
 <p class="note" id="sr" style="opacity:.75;font-size:13px;margin:6px 0 0">Plus <b id="srn">5</b> people who reached out about an animal in need. Every total = ready + want to help + reached out.</p>
 </header>
 <main>
@@ -78,7 +80,7 @@ const LABS={c:[['CAIRO',30.15,31.43,'big'],['GIZA',29.93,31.03,'big'],['QALYUBIA
 const $=i=>document.getElementById(i), svg=$('map');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const views={c:{lat:[29.91,30.25],lng:[30.88,31.70],W:800,H:520},e:{lat:[21.8,31.8],lng:[24.6,36.0],W:800,H:680}};
-let view='c',sel=null;
+let view='c',sel=null,F=null;const val=a=>F?a[F]:a.t;
 const placed=A.filter(a=>a.lat!=null);
 $('sa').textContent=placed.length;$('st').textContent=A.reduce((s,a)=>s+a.t,0);$('sv').textContent=A.reduce((s,a)=>s+a.v,0);$('sw').textContent=A.reduce((s,a)=>s+a.w,0);$('srn').textContent=A.reduce((s,a)=>s+a.r,0);
 function proj(v){const b=views[v],W=b.W,H=b.H,k=Math.cos(30*Math.PI/180);
@@ -96,10 +98,11 @@ function draw(){
  h+=PINS.map(q=>{const[x,y]=p(q);return`<circle class="pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`}).join('');
  let pts=placed.filter(a=>view=='e'||a.g=='c');
  if(view=='e'){const c=placed.filter(a=>a.g=='c');pts=pts.filter(a=>a.g!='c');pts.push({k:'gc',n:'Greater Cairo',lat:30.05,lng:31.3,v:c.reduce((s,a)=>s+a.v,0),w:c.reduce((s,a)=>s+a.w,0),r:c.reduce((s,a)=>s+a.r,0),t:c.reduce((s,a)=>s+a.t,0)})}
+ if(F)pts=pts.filter(a=>a[F]>0);
  const mul=view=='c'?11:7;
- pts.sort((a,b)=>(a.k==sel)-(b.k==sel)||b.t-a.t);
- h+=pts.map(a=>{const[x,y]=p([a.lng,a.lat]),R=mul*Math.sqrt(a.t)+6,r=a.v?mul*Math.sqrt(a.v)*0.75+4:0;
-  return`<g class="b${sel==a.k?' sel':''}" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.n)}: ${a.t} on the list">${sel==a.k?[0,0.8].map(d=>`<circle class="pulse" cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#FF7900" stroke-width="3"><animate attributeName="r" from="${R}" to="${R+22}" dur="1.6s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.9" to="0" dur="1.6s" begin="${d}s" repeatCount="indefinite"/></circle>`).join(""):""}<circle class="t" cx="${x}" cy="${y}" r="${R}"/>${r?`<circle class="v" cx="${x}" cy="${y}" r="${r}"/>`:''}<text class="n" x="${x}" y="${y+5}" text-anchor="middle" style="fill:${r>=10?'#043431':'#F2EBDD'}">${a.t}</text>${(view=='e'||a.t>=2||sel==a.k)?`<text x="${x}" y="${y+R+13}" text-anchor="middle">${esc(a.n)}</text>`:''}</g>`}).join('');
+ pts.sort((a,b)=>(a.k==sel)-(b.k==sel)||val(b)-val(a));
+ h+=pts.map(a=>{const[x,y]=p([a.lng,a.lat]),R=mul*Math.sqrt(val(a))+6,r=a.v&&!F?mul*Math.sqrt(a.v)*0.75+4:0;
+  return`<g class="b${sel==a.k?' sel':''}" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.n)}: ${a.t} on the list">${sel==a.k?[0,0.8].map(d=>`<circle class="pulse" cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#FF7900" stroke-width="3"><animate attributeName="r" from="${R}" to="${R+22}" dur="1.6s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.9" to="0" dur="1.6s" begin="${d}s" repeatCount="indefinite"/></circle>`).join(""):""}<circle class="t" cx="${x}" cy="${y}" r="${R}"/>${r?`<circle class="v" cx="${x}" cy="${y}" r="${r}"/>`:''}<text class="n" x="${x}" y="${y+5}" text-anchor="middle" style="fill:${r>=10?'#043431':'#F2EBDD'}">${val(a)}</text>${(view=='e'||F||val(a)>=2||sel==a.k)?`<text x="${x}" y="${y+R+13}" text-anchor="middle">${esc(a.n)}</text>`:''}</g>`}).join('');
  svg.innerHTML=h;document.body.classList.toggle('hs',!!sel);
  window._pts=pts;
 }
@@ -113,6 +116,12 @@ $('tc').onclick=()=>setView('c');$('te').onclick=()=>setView('e');
 const mx=Math.max(...A.map(a=>a.t));
 $('list').innerHTML=A.slice().sort((a,b)=>b.t-a.t).map(a=>`<li data-k="${a.k}" data-g="${a.g}"><span class="nm">${esc(a.n)}</span><span class="ct">${a.t}</span><span class="bar"><span style="width:${a.v/mx*100}%;background:#FF7900"></span><span style="width:${(a.w+a.r)/mx*100}%;background:#FF790060"></span></span><small>${a.v} ready · ${a.w} want to help${a.r?` · ${a.r} reached out about an animal`:''}</small></li>`).join('');
 $('list').addEventListener('click',e=>{const li=e.target.closest('li');if(!li||li.dataset.g=='x')return;if(li.dataset.g=='e'&&view=='c')setView('e');if(li.dataset.g=='c'&&view=='e')setView('c');show(li.dataset.k);$('map').scrollIntoView({behavior:'smooth',block:'nearest'})});
+function setF(f){F=F==f?null:f;sel=null;$('card').hidden=true;$('fv').setAttribute('aria-pressed',F=='v');$('fw').setAttribute('aria-pressed',F=='w');
+ document.querySelectorAll('#list li').forEach(li=>{const a=A.find(x=>x.k==li.dataset.k);li.classList.toggle('off',!!F&&!(a&&a[F]>0))});draw()}
+['v','w'].forEach(f=>{const el=$('f'+f);el.onclick=()=>setF(f);el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();setF(f)}}});
+const mq=matchMedia('(min-width:821px)'),home=$('card').parentNode,nx=$('card').nextSibling;
+function placeCard(){const c=$('card'),as=document.querySelector('aside');if(mq.matches)as.insertBefore(c,as.querySelector('h3').nextSibling);else home.insertBefore(c,nx)}
+mq.addEventListener('change',placeCard);placeCard();
 if(PINS.length)$('pk').hidden=false;
 draw();
 }
