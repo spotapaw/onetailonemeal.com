@@ -15,7 +15,7 @@ h1 b{color:var(--or)}
 .stats .o strong{color:var(--or)}
 main{max-width:1240px;margin:auto;padding:8px 16px 28px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.mapbox{background:var(--nile);border-radius:18px;overflow:hidden;position:relative;align-self:start}@media(min-width:821px){.mapbox{position:sticky;top:12px}#map{max-height:calc(100vh - 150px)}aside .card{position:sticky;top:12px;z-index:2;margin:0 0 14px;box-shadow:0 8px 24px #0008;border:2px solid #FF7900}}
+.mapbox{background:var(--nile);border-radius:18px;overflow:hidden;position:relative;align-self:start}@media(min-width:821px){.mapbox{position:sticky;top:12px}#map{max-height:calc(100vh - 150px)}aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);display:flex;flex-direction:column}aside h3{flex:none}header{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:20px}header>*{grid-column:1}header .card,header .hint{grid-column:2;grid-row:1/span 4;align-self:end;margin:0 0 6px;border:2px solid #FF7900}header .hint{border:2px dashed #F2EBDD44;border-radius:14px;padding:22px 16px;text-align:center;opacity:.7;font-size:15px}header .card:not([hidden])+.hint{display:none}#list{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#F2EBDD33 transparent;padding-right:6px}}
 .tabs{display:flex;gap:8px;padding:12px}
 .tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #F2EBDD55;background:transparent;color:var(--ivory);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--deep)}
@@ -120,7 +120,8 @@ function setF(f){F=F==f?null:f;sel=null;$('card').hidden=true;$('fv').setAttribu
  document.querySelectorAll('#list li').forEach(li=>{const a=A.find(x=>x.k==li.dataset.k);li.classList.toggle('off',!!F&&!(a&&a[F]>0))});draw()}
 ['v','w'].forEach(f=>{const el=$('f'+f);el.onclick=()=>setF(f);el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();setF(f)}}});
 const mq=matchMedia('(min-width:821px)'),home=$('card').parentNode,nx=$('card').nextSibling;
-function placeCard(){const c=$('card'),as=document.querySelector('aside');if(mq.matches)as.insertBefore(c,as.querySelector('h3').nextSibling);else home.insertBefore(c,nx)}
+const hint=document.createElement('div');hint.className='hint';hint.textContent='Tap an area on the map to see its numbers here';
+function placeCard(){const c=$('card'),hd=document.querySelector('header');if(mq.matches){hd.appendChild(c);hd.appendChild(hint)}else{home.insertBefore(c,nx);hint.remove()}}
 mq.addEventListener('change',placeCard);placeCard();
 if(PINS.length)$('pk').hidden=false;
 draw();
