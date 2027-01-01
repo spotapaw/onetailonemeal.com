@@ -32,7 +32,7 @@ p{margin:0 0 1em}
 .btn-sm{padding:.55rem .95rem;font-size:.9rem}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(31,81,72,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,235,221,.08)}
+.nav{position:sticky;top:0;z-index:50;background:#1F5148;border-bottom:1px solid rgba(242,235,221,.08)}
 .nav .wrap{display:flex;align-items:center;gap:1.5rem;height:68px}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ivory);font-family:var(--display);font-weight:800;font-size:1.15rem}
 .brand img{height:40px;width:auto}
