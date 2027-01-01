@@ -57,7 +57,7 @@ li small{grid-column:1/-1;opacity:.75;font-size:13px}
 .note{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;opacity:.7}
 </style></head><body>
 <header>
-<h1><b><span id="st">100</span> people</b> across Egypt want to help street dogs and cats</h1>
+<h1><b><span id="vt">101</span> people</b> want to help street cats &amp; dogs.<br><span style="font-size:.62em;font-weight:600"><span id="st">100</span> have signed up across Egypt<span id="vox">, and <span id="vo">1</span> in the United States</span>.</span></h1>
 <p class="sub" style="max-width:none;white-space:nowrap;font-size:clamp(12px,3.2vw,16px)">Tap an area to see its numbers · counts only, no names.</p>
 <div class="stats"><div class="o fb" id="fv" role="button" tabindex="0" aria-pressed="false"><strong id="sv">14</strong>volunteers ready to go <em>tap to show on map</em></div><div class="fb" id="fw" role="button" tabindex="0" aria-pressed="false"><strong id="sw">86</strong>want to help, we're talking <em>tap to show on map</em></div><div><strong id="sa">23</strong>areas so far</div></div>
 <p class="note" id="sr" hidden style="opacity:.75;font-size:13px;margin:6px 0 0">Plus <b id="srn">5</b> people who reached out about an animal in need. Every total = ready + want to help + reached out.</p>
@@ -82,7 +82,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const views={c:{lat:[29.91,30.25],lng:[30.88,31.70],W:800,H:520},e:{lat:[21.8,31.8],lng:[24.6,36.0],W:800,H:680}};
 let view='c',sel=null,F=null;const val=a=>F?a[F]:a.t;
 const placed=A.filter(a=>a.lat!=null);
-$('sa').textContent=placed.length;$('st').textContent=A.reduce((s,a)=>s+a.t,0);$('sv').textContent=A.reduce((s,a)=>s+a.v,0);$('sw').textContent=A.reduce((s,a)=>s+a.w,0);$('srn').textContent=A.reduce((s,a)=>s+a.r,0);
+$('sa').textContent=placed.length;$('sv').textContent=A.reduce((s,a)=>s+a.v,0);$('sw').textContent=A.reduce((s,a)=>s+a.w,0);$('srn').textContent=A.reduce((s,a)=>s+a.r,0);
 function proj(v){const b=views[v],W=b.W,H=b.H,k=Math.cos(30*Math.PI/180);
  const sx=W/((b.lng[1]-b.lng[0])*k),sy=H/(b.lat[1]-b.lat[0]),s=Math.min(sx,sy);
  const ox=(W-(b.lng[1]-b.lng[0])*k*s)/2,oy=(H-(b.lat[1]-b.lat[0])*s)/2;
@@ -126,4 +126,9 @@ mq.addEventListener('change',placeCard);placeCard();
 if(PINS.length)$('pk').hidden=false;
 draw();
 }
-</script></body></html>
+</script><script>/* title numbers from the One Tail database (onetail-public-totals), fallback /volunteers/count.json */
+(function(){var C={en:null,ar:null};fetch('/volunteers/count.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){C.en=j.volunteers_outside_country;C.ar=j.volunteers_outside_country_ar}).catch(function(){}).then(go);function f(d){var t=+d.volunteers_total,e=+d.volunteers_egypt_map,o=+d.volunteers_outside;if(!(t>0&&e>0))return;
+document.getElementById('vt').textContent=t;document.getElementById('st').textContent=e;var x=document.getElementById('vox'),c=d.volunteers_outside_country||C.en;x.hidden=!(o>0);if(o==1&&c)x.innerHTML=', and 1 in '+c;else if(o>1)x.innerHTML=', and '+o+' in other countries';else if(o==1)x.innerHTML=', and 1 in another country'}
+function go(){fetch('https://afszacrmvnlukcjclzmo.supabase.co/functions/v1/onetail-public-totals').then(function(r){return r.json()}).then(function(d){if(!(+d.volunteers_total>0))throw 0;f(d)})
+.catch(function(){fetch('/volunteers/count.json',{cache:'no-store'}).then(function(r){return r.json()}).then(f).catch(function(){})})}})();</script>
+</body></html>
