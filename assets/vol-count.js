@@ -1,5 +1,5 @@
-/* Fills [data-vol="signed_up"] and [data-vol="ready"] from the One Tail database (assets/ot-totals.js: signed_up,
-   ready_to_go). Falls back to /volunteers/count.json (made from the volunteer tracker) if the database can't be read,
+/* Fills [data-vol="signed_up"] and [data-vol="ready"] from the One Tail database (assets/ot-totals.js: volunteers_total,
+   ready; volunteers = offered to help, any country, not people who asked us for help). Falls back to /volunteers/count.json (made from the volunteer tracker) if the database can't be read,
    and keeps the numbers already in the page if neither can. */
 (function () {
   var els = document.querySelectorAll("[data-vol]");
@@ -17,7 +17,7 @@
   }
   if (!window.OTTotals) return fallback();
   window.OTTotals().then(function (t) {
-    if (!(Number(t.signed_up) > 0)) throw new Error("empty");
-    fill({ signed_up: t.signed_up, ready: t.ready_to_go });
+    if (!(Number(t.volunteers_total) > 0)) throw new Error("no volunteers_total yet");
+    fill({ signed_up: t.volunteers_total, ready: t.ready });
   }).catch(fallback);
 })();
