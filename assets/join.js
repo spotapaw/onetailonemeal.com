@@ -12,7 +12,7 @@
     var other=document.getElementById('j-area-other');
     var roles=[].map.call(f.querySelectorAll('input[name=roles]:checked'),function(i){return i.value});
     var CT=[['WhatsApp','j-wa'],['Instagram','j-ig'],['Email','j-em']].map(function(x){var v=document.getElementById(x[1]).value.trim();return v?x[0]+': '+v:''}).filter(Boolean),RAW=['j-wa','j-ig','j-em'].map(function(i){return document.getElementById(i).value.trim()}).filter(Boolean);
-    var d={roles:roles,name:f.name.value.trim(),contact:RAW[0]||'',contacts:CT,area:(f.area.value==='other'?other.value.trim():f.area.value),country:f.country.value.trim(),note:[f.note.value.trim()].concat(CT.length>1?CT:[]).filter(Boolean).join(' | '),website:f.website.value,lang:ar?'ar':'en'};
+    var d={roles:roles,name:f.name.value.trim(),contact:RAW[0]||'',contacts:CT,area:(f.area.value==='other'?other.value.trim():f.area.value),country:f.country.value.trim(),note:[f.note.value.trim()].concat(CT.length>1?CT:[]).filter(Boolean).join(' | '),website:f.website.value,consent:f.consent.checked,lang:ar?'ar':'en'};
     var miss=[],first=null;
     function bad(ok,key,el){if(!ok){miss.push(M[key]);el.classList.add('j-bad');first=first||el;}}
     bad(roles.length,'roles',f.querySelector('.roles'));
