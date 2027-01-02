@@ -57,9 +57,10 @@ li small{grid-column:1/-1;opacity:.75;font-size:13px}
 .note{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;opacity:.7}
 body,h1,h2,h3,.stats strong,li .ct,.tabs button,.b text,.lab{font-family:Cairo,Inter,system-ui,sans-serif!important}
 .sum b{text-align:left}
+#st,#vo{color:#FF7900}
 </style></head><body>
 <header>
-<h1><b><span id="vt">101</span> شخصًا</b> يريدون مساعدة قطط وكلاب الشارع.<br><span style="font-size:.62em;font-weight:600">سجّل <span id="st">100</span> منهم في أنحاء مصر<span id="vox">، وواحد في الولايات المتحدة</span>.</span></h1>
+<h1><b><span id="vt">101</span> شخصًا</b> يريدون مساعدة قطط وكلاب الشارع.<br><span style="font-size:.62em;font-weight:600">سجّل <span id="st">100</span> منهم في أنحاء مصر<span id="vox">، و<span id="vo">واحد</span> في الولايات المتحدة</span>.</span></h1>
 <p class="sub" style="max-width:none;white-space:nowrap;font-size:clamp(12px,3.2vw,16px)">اضغط على منطقة لترى أرقامها · أعداد فقط، بدون أسماء.</p>
 <div class="stats"><div class="o fb" id="fv" role="button" tabindex="0" aria-pressed="false"><strong id="sv">14</strong>متطوعون جاهزون للبدء <em>اضغط لعرضهم على الخريطة</em></div><div class="fb" id="fw" role="button" tabindex="0" aria-pressed="false"><strong id="sw">86</strong>يريدون المساعدة، ونتواصل معهم <em>اضغط لعرضهم على الخريطة</em></div><div><strong id="sa">23</strong>منطقة حتى الآن</div></div>
 <p class="note" id="sr" hidden style="opacity:.75;font-size:13px;margin:6px 0 0">بالإضافة إلى <b id="srn">5</b> أشخاص تواصلوا معنا بخصوص حيوان يحتاج المساعدة. كل إجمالي = جاهزون + يريدون المساعدة + تواصلوا بخصوص حيوان.</p>
@@ -130,7 +131,7 @@ draw();
 }
 </script><script>/* title numbers from the One Tail database (onetail-public-totals), fallback /volunteers/count.json */
 (function(){var C={en:null,ar:null};fetch('/volunteers/count.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){C.en=j.volunteers_outside_country;C.ar=j.volunteers_outside_country_ar}).catch(function(){}).then(go);function f(d){var t=+d.volunteers_total,e=+d.volunteers_egypt_map,o=+d.volunteers_outside;if(!(t>0&&e>0))return;
-document.getElementById('vt').textContent=t;document.getElementById('st').textContent=e;var x=document.getElementById('vox'),c=d.volunteers_outside_country_ar||C.ar;x.hidden=!(o>0);if(o==1&&c)x.innerHTML='، وواحد في '+c;else if(o>1)x.innerHTML='، و'+o+' في دول أخرى';else if(o==1)x.innerHTML='، وواحد في دولة أخرى'}
+document.getElementById('vt').textContent=t;document.getElementById('st').textContent=e;var x=document.getElementById('vox'),c=d.volunteers_outside_country_ar||C.ar;x.hidden=!(o>0);if(o==1&&c)x.innerHTML='، و<span id="vo">واحد</span> في '+c;else if(o>1)x.innerHTML='، و<span id="vo">'+o+'</span> في دول أخرى';else if(o==1)x.innerHTML='، و<span id="vo">واحد</span> في دولة أخرى'}
 function go(){fetch('https://afszacrmvnlukcjclzmo.supabase.co/functions/v1/onetail-public-totals').then(function(r){return r.json()}).then(function(d){if(!(+d.volunteers_total>0))throw 0;f(d)})
 .catch(function(){fetch('/volunteers/count.json',{cache:'no-store'}).then(function(r){return r.json()}).then(f).catch(function(){})})}})();</script>
 </body></html>
