@@ -21,6 +21,9 @@
 <link href="https://onetailonemeal.com/vision.html" hreflang="en" rel="alternate"/>
 <link href="https://onetailonemeal.com/vision-ar.html" hreflang="ar" rel="alternate"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/* Hero card: two photos fade in turn (Ashraf 2 Jan 2027) */
+.card-pic.rot img{position:absolute;inset:0;transition:opacity 1.2s ease}.card-pic.rot img+img{opacity:0}.card-pic.rot.b img:first-child{opacity:0}.card-pic.rot.b img+img{opacity:1}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -102,7 +105,7 @@
 <h2>المال ليس<br/><span class="accent">الطريقة الوحيدة للمشاركة</span></h2>
 </div>
 <div class="grid g4">
-<div class="card has-pic"><figure class="card-pic"><img alt="تصوّر بالذكاء الاصطناعي: متطوع يُطعم كلب شارع" loading="lazy" src="assets/img/how/time.webp?v=2"/></figure><h3>كن بطلًا من أبطال ون تيل</h3><p class="muted">إطعام، إنقاذ، سائق، استضافة مؤقتة، طبيب بيطري والمزيد.
+<div class="card has-pic"><figure class="card-pic rot"><img alt="تصوّر بالذكاء الاصطناعي: متطوع يُطعم كلب شارع" loading="lazy" src="assets/img/how/time.webp?v=2"/><img alt="متطوع يُطعم كلاب وقطط الشارع بجوار الشاحنة" loading="lazy" src="assets/img/street.jpg?v=3"/></figure><h3>كن بطلًا من أبطال ون تيل</h3><p class="muted">إطعام، إنقاذ، سائق، استضافة مؤقتة، طبيب بيطري والمزيد.
         سجّل واختر كيف تحب أن تساعد، وسنتواصل معك.</p>
         <a class="btn btn-orange btn-sm" style="margin-top:.8rem" href="join-ar.html">سجّل للمساعدة</a></div>
 <div class="card has-pic"><figure class="card-pic"><img alt="تصوّر بالذكاء الاصطناعي: جزار يسلّم وعاءً من بقايا اللحم" loading="lazy" src="assets/img/how/butcher.webp"/></figure><h3>هل أنت جزار؟</h3><p class="muted">إذا كان لديك بقايا لحم وعظام في نهاية
@@ -205,5 +208,6 @@ Array.prototype.forEach.call(document.querySelectorAll('#globe3d'), function (ca
 </script>
 <script src="assets/preview.js?v=15"></script>
 <script data-cf-beacon='{"token": "6d045e8993f04591987b4aefe84096c8"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
+<script>(function(){var f=document.querySelector('.card-pic.rot');if(!f||matchMedia('(prefers-reduced-motion:reduce)').matches)return;setInterval(function(){f.classList.toggle('b')},5000)})();</script>
 </body>
 </html>
