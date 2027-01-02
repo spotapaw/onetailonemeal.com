@@ -57,6 +57,8 @@ li small{grid-column:1/-1;opacity:.75;font-size:13px}
 .note{max-width:1240px;margin:auto;padding:0 16px 30px;font-size:13px;opacity:.7}
 #st,#vo{color:#FF7900}
 .hint{display:none!important}
+#list li.sel{background:#FF790026;border-radius:10px;padding-inline:10px;outline:2px solid #FF7900;animation:lp 1.6s ease-out infinite}#list li.sel .nm,#list li.sel .ct{color:#FF7900}
+@keyframes lp{0%{outline-color:#FF7900;outline-offset:0}100%{outline-color:#FF790000;outline-offset:7px}}@media (prefers-reduced-motion:reduce){#list li.sel{animation:none}}
 </style></head><body>
 <header>
 <h1><b><span id="vt">101</span> people</b> want to help street cats &amp; dogs.<br><span style="font-size:.62em;font-weight:600"><span id="st">100</span> have signed up across Egypt<span id="vox">, and <span id="vo">1</span> in the United States</span>.</span></h1>
@@ -106,7 +108,7 @@ function draw(){
  h+=pts.map(a=>{const[x,y]=p([a.lng,a.lat]),R=mul*Math.sqrt(val(a))+6,r=a.v&&!F?mul*Math.sqrt(a.v)*0.75+4:0;
   return`<g class="b${sel==a.k?' sel':''}" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.n)}: ${a.t} on the list">${sel==a.k?[0,0.8].map(d=>`<circle class="pulse" cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#FF7900" stroke-width="3"><animate attributeName="r" from="${R}" to="${R+22}" dur="1.6s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.9" to="0" dur="1.6s" begin="${d}s" repeatCount="indefinite"/></circle>`).join(""):""}<circle class="t" cx="${x}" cy="${y}" r="${R}"/>${r?`<circle class="v" cx="${x}" cy="${y}" r="${r}"/>`:''}<text class="n" x="${x}" y="${y+5}" text-anchor="middle" style="fill:${r>=10?'#043431':'#F2EBDD'}">${val(a)}</text>${(view=='e'||F||val(a)>=2||sel==a.k)?`<text x="${x}" y="${y+R+13}" text-anchor="middle">${esc(a.n)}</text>`:''}</g>`}).join('');
  svg.innerHTML=h;document.body.classList.toggle('hs',!!sel);
- window._pts=pts;
+ window._pts=pts;document.querySelectorAll('#list li').forEach(l=>l.classList.toggle('sel',l.dataset.k==sel));
 }
 function show(k){sel=k;const a=(window._pts||[]).concat(A).find(x=>x.k==k);if(!a)return;
  const c=$('card');c.hidden=false;
